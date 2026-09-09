@@ -1,0 +1,19 @@
+# data + warehouse (never commit)
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# os
+.DS_Store

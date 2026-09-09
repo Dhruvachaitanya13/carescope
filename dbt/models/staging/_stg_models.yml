@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_beneficiary
+    description: >
+      CMS DE-SynPUF beneficiary summary. One row per beneficiary per benefit
+      year. Chronic condition flags decoded from the DE-SynPUF 1=yes / 2=no
+      encoding into booleans.
+    columns:
+      - name: beneficiary_id
+        description: DE-SynPUF pseudo-identifier. Not unique here; repeats per benefit year.
+        tests: [not_null]
+      - name: benefit_year
+        description: Parsed from the source filename, since the file itself carries no year column.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2008, 2009, 2010]
+                quote: false
+      - name: sex_code
+        description: 1 = male, 2 = female.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2]
+                quote: false
+      - name: birth_date
+        tests: [not_null]
+      - name: chronic_condition_count
+        description: Count of the 11 DE-SynPUF chronic condition flags set to yes.
+        tests: [not_null]
+
+  - name: stg_inpatient_claims
+    description: >
+      Inpatient claim lines, 2008-2010. Grain is (claim_id, segment); a single
+      claim can span multiple segments.
+    columns:
+      - name: claim_line_id
+        description: claim_id + segment. The true grain of this table.
+        tests: [unique, not_null]
+      - name: claim_id
+        tests: [not_null]
+      - name: beneficiary_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_beneficiary')
+                field: beneficiary_id
+      - name: admission_date
+        tests: [not_null]
+      - name: claim_payment_amount
+        tests: [not_null]

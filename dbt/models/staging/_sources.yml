@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      CMS DE-SynPUF synthetic Medicare claims, loaded as all-VARCHAR by
+      ingest/load_raw.py. Casting and cleaning happen in staging.
+    schema: raw
+    tables:
+      - name: beneficiary_summary
+        description: Annual beneficiary summary, one row per beneficiary per benefit year.
+      - name: inpatient_claims
+        description: Inpatient claim lines, 2008-2010.

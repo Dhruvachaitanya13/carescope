@@ -1,0 +1,7 @@
+carescope:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../carescope.duckdb
+      threads: 4
