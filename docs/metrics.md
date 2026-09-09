@@ -35,5 +35,5 @@ Query: sql/day1_checks.sql
   116,352 beneficiaries. State this qualifier wherever the number is used.
 
 ### Open questions (Day 2)
-- 226 admissions dated 2007 in a file labelled 2008-2010
-- 2010 claim volume roughly half of 2008 - real decline or truncation?
+- RESOLVED: 226 pre-2008 admissions are left-censored boundary spill; excluded from index admissions
+- RESOLVED: 2010 is truncated (monotonic quarterly decline); excluded from year-over-year
