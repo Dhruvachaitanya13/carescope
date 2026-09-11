@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_beneficiary
+    description: >
+      Conformed beneficiary dimension, one row per beneficiary. Demographics
+      from the most recent benefit year observed. Point-in-time chronic
+      condition state lives in stg_beneficiary, not here.
+    columns:
+      - name: beneficiary_id
+        tests: [unique, not_null]
+      - name: birth_date
+        tests: [not_null]
+      - name: sex
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Male', 'Female']
+      - name: benefit_years_observed
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3]
+                quote: false
+
+  - name: fct_inpatient_stays
+    description: >
+      One row per inpatient hospital stay. Segments collapsed to the claim.
+      Carries index-admission eligibility and 30-day readmission flags under
+      the transfer and observability rules documented in docs/data_notes.md.
+    columns:
+      - name: claim_id
+        description: One row per claim after segment collapse. The grain.
+        tests: [unique, not_null]
+      - name: beneficiary_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_beneficiary')
+                field: beneficiary_id
+      - name: admission_date
+        tests: [not_null]
+      - name: length_of_stay_days
+        tests: [not_null]
+      - name: is_index_admission
+        tests: [not_null]
+      - name: is_readmitted_30d
+        tests: [not_null]
+      - name: is_primary_cohort
+        description: Headline cohort. 2008 index admissions, the only well-observed follow-up window.
+        tests: [not_null]
+      - name: followup_observability
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['well observed', 'degraded', 'unusable']

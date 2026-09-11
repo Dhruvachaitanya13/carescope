@@ -38,3 +38,24 @@ Raw ZIPs/CSVs are converted to zstd-compressed parquet and deleted
 DuckDB warehouse reads it through views in the `raw` schema. Dates arrive as
 YYYYMMDD integers and chronic-condition flags as 1/2 codes; both are typed and
 renamed in `stg_beneficiaries`, not in raw.
+
+## Day 2 finding: longitudinal degradation in DE-SynPUF
+
+The 30-day readmission rate decays monotonically by discharge quarter, from
+16.94% in 2008 Q2 to 5.20% in 2009 Q4, with no step at the year boundary.
+
+Three tests rule out a real trend. Claim capture falls only 100% to 77% of
+peak over that span (factor 1.29) against a rate decline of factor 3.3. The
+2-30 day and 31-90 day event counts fall together, so the measurement window
+is not being clipped. And the gap-length distribution is close to flat per
+day rather than front-loaded, which is not the shape of a real post-discharge
+hazard.
+
+The file's beneficiary-level longitudinal structure degrades across its span.
+This is a property of the synthesis, not a clinical signal.
+
+DECISION: no temporal comparison at any grain. The headline cohort is 2008,
+whose full 30-day window sits in a 75-100% capture period. 2009 is retained
+only as a robustness check on subgroup direction.
+
+Full reasoning and diagnostic output: `docs/measure_readmission_30d.md`.

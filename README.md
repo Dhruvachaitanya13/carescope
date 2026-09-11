@@ -24,4 +24,11 @@ DBT_PROFILES_DIR=. dbt build
 ## Status
 
 - [x] Day 1 — raw ingest, dbt staging layer, tests green
-- [ ] Day 2 — dimensional models, readmission logic
+- [x] Day 2 — dim_beneficiary, fct_inpatient_stays, 30-day readmission measure
+- [ ] Day 3 — Power BI dashboard: readmission and cost concentration
+
+## Documentation
+
+- `docs/measure_readmission_30d.md` — measure definition, cohort reasoning, HRRP comparison
+- `docs/data_notes.md` — source defects, analysis window, longitudinal artifact
+- `docs/metrics.md` — every reported number, generated from the warehouse
