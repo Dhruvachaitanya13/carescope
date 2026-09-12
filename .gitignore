@@ -18,3 +18,5 @@ dbt/logs/
 # os
 .DS_Store
 dbt/.user.yml
+dashboards/carescope_bi.xlsx
+dashboards/data/stays_extract.csv
